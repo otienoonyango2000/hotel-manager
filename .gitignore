@@ -1,0 +1,29 @@
+# Installed Node.js packages
+node_modules/
+
+# Private environment variables
+.env
+.env.local
+.env.development.local
+.env.production.local
+
+# Frontend production output
+dist/
+
+# Backend logs
+*.log
+logs/
+
+# Uploaded development files
+server/uploads/
+
+# Prisma local development databases
+*.db
+*.db-journal
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Visual Studio Code settings
+.vscode/

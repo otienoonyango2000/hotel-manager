@@ -1,0 +1,232 @@
+/*
+ * Top dashboard navigation bar.
+ */
+.dashboard-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  display: flex;
+  min-height: 82px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 15px 32px;
+  border-bottom: 1px solid #e3e8f0;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 4px 20px rgba(20, 38, 65, 0.05);
+  backdrop-filter: blur(12px);
+}
+
+/*
+ * Left side of the navbar containing the hamburger button
+ * and current page information.
+ */
+.navbar-left-section {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/*
+ * Hamburger menu button.
+ */
+.navbar-menu-button {
+  display: flex;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid #dce3eb;
+  border-radius: 11px;
+  background: #f8fafc;
+  cursor: pointer;
+}
+
+.navbar-menu-button:hover {
+  border-color: #b9c8d7;
+  background: #edf3f8;
+}
+
+/*
+ * The three lines forming the hamburger icon.
+ */
+.navbar-menu-button span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  border-radius: 999px;
+  background: #173f68;
+}
+
+/*
+ * Current page title.
+ */
+.navbar-page-information p {
+  margin: 0 0 4px;
+  color: #7b8495;
+  font-size: 0.75rem;
+}
+
+.navbar-page-information h1 {
+  margin: 0;
+  color: #172033;
+  font-size: 1.35rem;
+}
+
+/*
+ * Right-side navbar actions.
+ */
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.notification-button {
+  position: relative;
+  display: flex;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e0e5ed;
+  border-radius: 11px;
+  background: #f8fafc;
+  color: #27425f;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.notification-button:hover {
+  background: #edf3f9;
+}
+
+.notification-indicator {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 7px;
+  height: 7px;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: #e84b4b;
+}
+
+/*
+ * Logged-in user information.
+ */
+.navbar-user {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-right: 15px;
+  border-right: 1px solid #e3e8ef;
+}
+
+.navbar-user-avatar {
+  display: flex;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background:
+    linear-gradient(
+      135deg,
+      #1b527f,
+      #2f7ba9
+    );
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 900;
+}
+
+.navbar-user-details {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.navbar-user-details strong {
+  color: #172033;
+  font-size: 0.87rem;
+}
+
+.navbar-user-details span {
+  color: #7b8495;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+/*
+ * Logout action.
+ */
+.navbar-logout-button {
+  padding: 10px 16px;
+  border: 1px solid #d6dde7;
+  border-radius: 9px;
+  background: white;
+  color: #314057;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.navbar-logout-button:hover {
+  border-color: #c24b4b;
+  background: #fff5f5;
+  color: #a52e2e;
+}
+
+/*
+ * Responsive navbar.
+ */
+@media (max-width: 700px) {
+  .dashboard-navbar {
+    align-items: flex-start;
+    padding: 14px 18px;
+  }
+
+  .navbar-page-information p {
+    display: none;
+  }
+
+  .navbar-actions {
+    gap: 9px;
+  }
+
+  .navbar-user-details {
+    display: none;
+  }
+
+  .navbar-user {
+    padding-right: 9px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-navbar {
+    min-height: 67px;
+  }
+
+  .navbar-page-information h1 {
+    font-size: 1rem;
+  }
+
+  .notification-button {
+    display: none;
+  }
+
+  .navbar-user-avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .navbar-logout-button {
+    padding: 8px 11px;
+    font-size: 0.78rem;
+  }
+}

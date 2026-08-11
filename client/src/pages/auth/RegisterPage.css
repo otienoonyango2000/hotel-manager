@@ -1,0 +1,397 @@
+/*
+ * Full registration-page layout.
+ */
+.register-page {
+  display: grid;
+  min-height: 100vh;
+  grid-template-columns:
+    minmax(400px, 0.9fr)
+    minmax(520px, 1.1fr);
+  background: #f5f8fb;
+  color: #172033;
+}
+
+/*
+ * Left hotel-information panel.
+ */
+.register-visual-panel {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 36px 50px;
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(244, 196, 91, 0.17),
+      transparent 30%
+    ),
+    linear-gradient(
+      145deg,
+      #0c2a47 0%,
+      #174d75 58%,
+      #287ca4 100%
+    );
+  color: white;
+}
+
+.register-visual-panel::before {
+  position: absolute;
+  right: -170px;
+  bottom: -150px;
+  width: 440px;
+  height: 440px;
+  border: 60px solid rgba(255, 255, 255, 0.055);
+  border-radius: 50%;
+  content: "";
+}
+
+/*
+ * Hotel branding.
+ */
+.register-brand,
+.register-mobile-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.register-brand {
+  position: relative;
+  z-index: 2;
+}
+
+.register-brand-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 13px;
+  background: #f4c45b;
+  color: #123653;
+  font-size: 0.88rem;
+  font-weight: 900;
+}
+
+.register-brand h2 {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.register-brand p {
+  margin: 4px 0 0;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.76rem;
+}
+
+/*
+ * Left-panel information.
+ */
+.register-visual-content {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+}
+
+.register-eyebrow {
+  margin: 0 0 15px;
+  color: #f4c45b;
+  font-size: 0.73rem;
+  font-weight: 900;
+  letter-spacing: 0.14rem;
+  text-transform: uppercase;
+}
+
+.register-visual-content h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 4.5vw, 4.3rem);
+  line-height: 1.06;
+}
+
+.register-visual-content > p:not(.register-eyebrow) {
+  max-width: 550px;
+  margin: 22px 0 0;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.75;
+}
+
+/*
+ * Registration benefits.
+ */
+.register-benefits {
+  display: grid;
+  gap: 17px;
+  margin-top: 32px;
+}
+
+.register-benefits article {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.register-benefits article > span {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.19);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f4c45b;
+  font-size: 0.7rem;
+  font-weight: 900;
+}
+
+.register-benefits strong {
+  font-size: 0.9rem;
+}
+
+.register-benefits p {
+  margin: 5px 0 0;
+  color: rgba(255, 255, 255, 0.67);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.register-copyright {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.46);
+  font-size: 0.71rem;
+}
+
+/*
+ * Right registration-form panel.
+ */
+.register-form-panel {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 40px;
+}
+
+.register-form-container {
+  width: min(680px, 100%);
+  padding: 38px;
+  border: 1px solid #e1e7ef;
+  border-radius: 22px;
+  background: white;
+  box-shadow: 0 24px 65px rgba(24, 48, 76, 0.1);
+}
+
+.register-mobile-brand {
+  display: none;
+}
+
+/*
+ * Form heading.
+ */
+.register-heading {
+  margin-bottom: 27px;
+}
+
+.register-heading > p {
+  margin: 0 0 8px;
+  color: #1d638f;
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.1rem;
+  text-transform: uppercase;
+}
+
+.register-heading h2 {
+  margin: 0 0 10px;
+  color: #172033;
+  font-size: clamp(1.8rem, 4vw, 2.35rem);
+}
+
+.register-heading span {
+  color: #788195;
+  font-size: 0.89rem;
+  line-height: 1.5;
+}
+
+/*
+ * Registration error message.
+ */
+.register-error {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 20px;
+  padding: 13px 15px;
+  border: 1px solid #efc4c4;
+  border-radius: 10px;
+  background: #fff2f2;
+  color: #9f3030;
+}
+
+.register-error strong {
+  font-size: 0.84rem;
+}
+
+.register-error span {
+  font-size: 0.78rem;
+}
+
+/*
+ * Registration form.
+ */
+.register-form {
+  display: grid;
+  gap: 18px;
+}
+
+.register-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.register-form label {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  color: #354157;
+  font-size: 0.85rem;
+  font-weight: 750;
+}
+
+.register-optional {
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: #96a0af;
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+.register-form input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid #d5dce6;
+  border-radius: 10px;
+  background: #fbfcfe;
+  color: #172033;
+  font: inherit;
+  outline: none;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    background 160ms ease;
+}
+
+.register-form input::placeholder {
+  color: #a1a9b7;
+}
+
+.register-form input:focus {
+  border-color: #236a98;
+  background: white;
+  box-shadow: 0 0 0 4px rgba(35, 106, 152, 0.12);
+}
+
+/*
+ * Submit button.
+ */
+.register-submit-button {
+  min-height: 50px;
+  margin-top: 3px;
+  border: none;
+  border-radius: 10px;
+  background:
+    linear-gradient(
+      135deg,
+      #164e78,
+      #267aa4
+    );
+  color: white;
+  font: inherit;
+  font-weight: 850;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(24, 83, 124, 0.22);
+}
+
+.register-submit-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.register-submit-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+/*
+ * Link to login.
+ */
+.register-login-link {
+  margin: 23px 0 0;
+  color: #788195;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.register-login-link a {
+  color: #165d8c;
+  font-weight: 850;
+  text-decoration: none;
+}
+
+.register-login-link a:hover {
+  text-decoration: underline;
+}
+
+/*
+ * Tablet layout.
+ */
+@media (max-width: 1000px) {
+  .register-page {
+    grid-template-columns: 1fr;
+  }
+
+  .register-visual-panel {
+    display: none;
+  }
+
+  .register-form-panel {
+    padding: 30px 20px;
+    background:
+      radial-gradient(
+        circle at top right,
+        rgba(38, 122, 164, 0.13),
+        transparent 33%
+      ),
+      #f5f8fb;
+  }
+
+  .register-mobile-brand {
+    display: flex;
+    margin-bottom: 30px;
+    color: #173f68;
+  }
+}
+
+/*
+ * Mobile layout.
+ */
+@media (max-width: 620px) {
+  .register-form-panel {
+    padding: 17px;
+  }
+
+  .register-form-container {
+    padding: 27px 20px;
+    border-radius: 17px;
+  }
+
+  .register-form-row {
+    grid-template-columns: 1fr;
+  }
+}

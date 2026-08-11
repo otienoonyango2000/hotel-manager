@@ -1,0 +1,487 @@
+/*
+ * Main page background and spacing.
+ */
+.room-details-page {
+  min-height: 100vh;
+  padding: 45px 0 80px;
+  background: #f5f7fb;
+  color: #172033;
+}
+
+.room-details-container {
+  width: min(1180px, 90%);
+  margin: 0 auto;
+}
+
+/*
+ * Navigation link back to the room listing.
+ */
+.back-to-rooms {
+  display: inline-block;
+  margin-bottom: 25px;
+  color: #173f68;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.back-to-rooms:hover {
+  text-decoration: underline;
+}
+
+/*
+ * Two-column room-information layout.
+ */
+.room-details-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(380px, 0.9fr);
+  overflow: hidden;
+  border: 1px solid #e2e7ef;
+  border-radius: 22px;
+  background: white;
+  box-shadow: 0 18px 50px rgba(23, 32, 51, 0.1);
+}
+
+/*
+ * Temporary image area.
+ *
+ * Later, this can be replaced with an actual room image.
+ */
+.room-details-image {
+  display: flex;
+  min-height: 570px;
+  align-items: center;
+  justify-content: center;
+  padding: 35px;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(9, 34, 70, 0.96),
+      rgba(52, 112, 158, 0.84)
+    );
+  color: white;
+  text-align: center;
+}
+
+.room-image-content span {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.12rem;
+  text-transform: uppercase;
+}
+
+.room-image-content p {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 800;
+}
+
+/*
+ * Room text and booking area.
+ */
+.room-information {
+  padding: 45px;
+}
+
+.room-details-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.room-details-number {
+  margin: 0 0 10px;
+  color: #718096;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.1rem;
+  text-transform: uppercase;
+}
+
+.room-information h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.15;
+}
+
+.details-status {
+  flex-shrink: 0;
+  padding: 8px 11px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.details-status-available {
+  background: #e5f7ec;
+  color: #187541;
+}
+
+.details-status-occupied {
+  background: #fff3d7;
+  color: #946500;
+}
+
+.details-status-out_of_service {
+  background: #fbe8e8;
+  color: #a22b2b;
+}
+
+.room-details-description {
+  margin: 28px 0;
+  color: #697287;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+/*
+ * Room attribute cards.
+ */
+.room-features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.room-features article {
+  display: flex;
+  min-height: 90px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 17px;
+  border: 1px solid #e5e9f0;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.room-features span {
+  color: #788197;
+  font-size: 0.78rem;
+}
+
+.room-features strong {
+  font-size: 1rem;
+}
+
+/*
+ * Price and booking button.
+ */
+.room-price-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-top: 32px;
+  padding-top: 27px;
+  border-top: 1px solid #e5e9f0;
+}
+
+.room-price-section > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.room-price-section span {
+  color: #788197;
+  font-size: 0.8rem;
+}
+
+.room-price-section strong {
+  color: #173f68;
+  font-size: 1.65rem;
+}
+
+.room-price-section button,
+.room-details-message button,
+.room-details-message a {
+  padding: 13px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #173f68;
+  color: white;
+  font-weight: 750;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.room-price-section button:hover,
+.room-details-message button:hover,
+.room-details-message a:hover {
+  background: #0c2d4e;
+}
+
+.room-price-section button:disabled {
+  background: #aab1bd;
+  cursor: not-allowed;
+}
+
+/*
+ * Loading, error and missing-room messages.
+ */
+.room-details-message {
+  display: flex;
+  width: min(700px, 90%);
+  min-height: 330px;
+  margin: 40px auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 35px;
+  border: 1px solid #e1e6ee;
+  border-radius: 18px;
+  background: white;
+  text-align: center;
+}
+
+.room-details-message h1,
+.room-details-message p {
+  margin: 0;
+}
+
+.room-details-error {
+  border-color: #f0c8c8;
+  background: #fffafa;
+}
+
+.room-details-error h1 {
+  color: #a22b2b;
+}
+
+.room-message-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.room-details-spinner {
+  width: 42px;
+  height: 42px;
+  border: 4px solid #dde5ef;
+  border-top-color: #173f68;
+  border-radius: 50%;
+  animation: details-spinner 0.8s linear infinite;
+}
+
+@keyframes details-spinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/*
+ * Tablet and mobile layouts.
+ */
+@media (max-width: 900px) {
+  .room-details-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .room-details-image {
+    min-height: 350px;
+  }
+}
+
+@media (max-width: 600px) {
+  .room-details-page {
+    padding-top: 25px;
+  }
+
+  .room-details-container {
+    width: 94%;
+  }
+
+  .room-information {
+    padding: 28px 20px;
+  }
+
+  .room-details-heading {
+    flex-direction: column;
+  }
+
+  .room-features {
+    grid-template-columns: 1fr;
+  }
+
+  .room-price-section {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .room-price-section button {
+    width: 100%;
+  }
+
+  .room-message-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+}
+
+/*
+ * Price and selected-night summary.
+ */
+.booking-estimate {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: right;
+}
+
+.booking-estimate span {
+  color: #788197;
+  font-size: 0.8rem;
+}
+
+.booking-estimate strong {
+  color: #172033;
+  font-size: 1rem;
+}
+
+/*
+ * Booking form.
+ */
+.room-booking-form {
+  margin-top: 32px;
+  padding-top: 30px;
+  border-top: 1px solid #e5e9f0;
+}
+
+.booking-form-heading {
+  margin-bottom: 22px;
+}
+
+.booking-form-heading h2 {
+  margin: 0 0 8px;
+  font-size: 1.45rem;
+}
+
+.booking-form-heading p {
+  margin: 0;
+  color: #697287;
+  line-height: 1.5;
+}
+
+.booking-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.booking-form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #273247;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.booking-form-grid input,
+.booking-form-grid textarea {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid #d8deea;
+  border-radius: 9px;
+  background: white;
+  color: #172033;
+  outline: none;
+}
+
+.booking-form-grid input:focus,
+.booking-form-grid textarea:focus {
+  border-color: #205d96;
+  box-shadow: 0 0 0 3px rgba(32, 93, 150, 0.12);
+}
+
+.booking-form-grid textarea {
+  resize: vertical;
+}
+
+.booking-form-grid small {
+  color: #788197;
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.special-request-field {
+  grid-column: 1 / -1;
+}
+
+.submit-booking-button {
+  width: 100%;
+  margin-top: 22px;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #173f68;
+  color: white;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.submit-booking-button:hover {
+  background: #0c2d4e;
+}
+
+.submit-booking-button:disabled {
+  background: #aab1bd;
+  cursor: wait;
+}
+
+/*
+ * Success and error messages.
+ */
+.booking-alert {
+  margin-bottom: 20px;
+  padding: 13px 15px;
+  border-radius: 9px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.booking-alert-error {
+  border: 1px solid #efc6c6;
+  background: #fff1f1;
+  color: #992c2c;
+}
+
+.booking-alert-success {
+  border: 1px solid #bee3ca;
+  background: #eefaf2;
+  color: #176b38;
+}
+
+.room-unavailable-message {
+  margin-top: 30px;
+  padding: 18px;
+  border-radius: 10px;
+  background: #fbe8e8;
+  color: #922c2c;
+  text-align: center;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .booking-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .special-request-field {
+    grid-column: auto;
+  }
+
+  .room-price-section {
+    align-items: flex-start;
+  }
+
+  .booking-estimate {
+    text-align: left;
+  }
+}

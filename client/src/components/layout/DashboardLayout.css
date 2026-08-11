@@ -1,0 +1,35 @@
+/*
+ * Main authenticated dashboard layout.
+ *
+ * The content always occupies the full available width because
+ * the sidebar appears above it as an overlay.
+ */
+.dashboard-layout {
+  min-height: 100vh;
+  background: #f4f7fb;
+}
+
+.dashboard-main {
+  display: flex;
+  min-width: 0;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.dashboard-content {
+  flex: 1;
+  min-width: 0;
+}
+
+/*
+ * Dark background displayed behind the open sidebar.
+ */
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  border: none;
+  background: rgba(5, 20, 35, 0.55);
+  cursor: pointer;
+  backdrop-filter: blur(2px);
+}

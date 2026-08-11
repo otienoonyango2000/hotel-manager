@@ -1,0 +1,192 @@
+/**
+ * Generates Prisma Client inside node_modules/@prisma/client.
+ */
+generator client {
+  provider = "prisma-client-js"
+}
+
+/**
+ * The project uses PostgreSQL.
+ * DATABASE_URL is supplied through prisma.config.ts.
+ */
+datasource db {
+  provider = "postgresql"
+}
+
+/**
+ * Roles available in the hotel management system.
+ */
+enum UserRole {
+  CUSTOMER
+  ADMIN
+  RECEPTIONIST
+  KITCHEN_STAFF
+  DELIVERY_STAFF
+  INVENTORY_MANAGER
+}
+
+/**
+ * Current operational state of a hotel room.
+ */
+enum RoomStatus {
+  AVAILABLE
+  OCCUPIED
+  MAINTENANCE
+  OUT_OF_SERVICE
+}
+
+/**
+ * Current stage of a room reservation.
+ */
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CHECKED_IN
+  CHECKED_OUT
+  CANCELLED
+}
+
+/**
+ * Represents customers and hotel employees.
+ */
+model User {
+  id           String   @id @default(cuid())
+  firstName    String
+  lastName     String
+  email        String   @unique
+  phone        String?  @unique
+  passwordHash String
+  role         UserRole @default(CUSTOMER)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  /**
+   * One user can create multiple bookings.
+   */
+  bookings Booking[]
+
+  @@map("users")
+}
+
+/**
+ * Represents one physical hotel room.
+ */
+model Room {
+  id            String     @id @default(cuid())
+  roomNumber    String     @unique
+  name          String
+  description   String?
+  pricePerNight Decimal    @db.Decimal(10, 2)
+  capacity      Int
+  category      String
+  status        RoomStatus @default(AVAILABLE)
+  imageUrl      String?
+  isActive      Boolean    @default(true)
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  /**
+   * One room can have many images.
+   * Keeping images in their own table makes it easy to:
+   * - upload many photos
+   * - delete one photo
+   * - choose a cover image
+   */
+  images RoomImage[]
+
+  /**
+   * One room can be associated with many bookings over time.
+   */
+  bookings Booking[]
+
+  @@map("rooms")
+}
+
+/**
+ * Connects a customer to a room for a particular date range.
+ */
+model Booking {
+  id             String        @id @default(cuid())
+  userId         String
+  roomId         String
+  checkInDate    DateTime
+  checkOutDate   DateTime
+  numberOfGuests Int
+  numberOfNights Int
+  pricePerNight  Decimal       @db.Decimal(10, 2)
+  totalAmount    Decimal       @db.Decimal(12, 2)
+  status         BookingStatus @default(PENDING)
+  specialRequest String?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  /**
+   * Each booking belongs to one user.
+   * userId is the foreign key referencing users.id.
+   */
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  /**
+   * Each booking belongs to one room.
+   * roomId is the foreign key referencing rooms.id.
+   */
+  room Room @relation(fields: [roomId], references: [id], onDelete: Restrict)
+
+  /**
+   * Indexes improve common booking searches.
+   */
+  @@index([userId])
+  @@index([roomId])
+  @@index([status])
+  @@index([checkInDate, checkOutDate])
+  @@map("bookings")
+}
+
+/**
+ * RoomImage stores every image uploaded for a room.
+ * Each room can have many images.
+ * One image can optionally be marked as the primary image.
+ */
+model RoomImage {
+  /**
+   * Unique identifier for the image record.
+   */
+  id String @id @default(cuid())
+
+  /**
+   * Foreign key pointing to the room that owns this image.
+   */
+  roomId String
+
+  /**
+   * File path or URL used by the frontend to display the image.
+   */
+  imageUrl String
+
+  /**
+   * Determines whether this image is the room's main cover image.
+   */
+  isPrimary Boolean @default(false)
+
+  /**
+   * Records when the image was uploaded.
+   */
+  createdAt DateTime @default(now())
+
+  /**
+   * Relationship between RoomImage and Room.
+   * onDelete: Cascade means that if a room is permanently deleted,
+   * its related image records are also removed.
+   */
+  room Room @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  /**
+   * Improves database performance when searching images by room.
+   */
+  @@index([roomId])
+  /**
+   * PostgreSQL table name.
+   */
+  @@map("room_images")
+}

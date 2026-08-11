@@ -1,0 +1,366 @@
+/*
+ * Main room-listing page container.
+ */
+.rooms-page {
+  min-height: 100vh;
+  background: #f5f7fb;
+  color: #172033;
+}
+
+/*
+ * Top introduction area.
+ */
+.rooms-hero {
+  padding: 70px 8%;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(9, 34, 70, 0.96),
+      rgba(23, 84, 135, 0.9)
+    );
+  color: white;
+}
+
+.rooms-hero > div {
+  max-width: 750px;
+}
+
+.rooms-eyebrow {
+  margin: 0 0 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.15rem;
+  text-transform: uppercase;
+  color: #f3c969;
+}
+
+.rooms-hero h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.7rem);
+  line-height: 1.1;
+}
+
+.rooms-hero-text {
+  max-width: 620px;
+  margin: 20px 0 0;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/*
+ * Main room results section.
+ */
+.rooms-section {
+  width: min(1200px, 90%);
+  margin: 0 auto;
+  padding: 50px 0 80px;
+}
+
+.rooms-toolbar {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.rooms-toolbar h2 {
+  margin: 0 0 7px;
+  font-size: 1.8rem;
+}
+
+.rooms-toolbar p {
+  margin: 0;
+  color: #677085;
+}
+
+/*
+ * Room status dropdown.
+ */
+.room-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 200px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.room-filter select {
+  padding: 12px 14px;
+  border: 1px solid #d8deea;
+  border-radius: 10px;
+  background: white;
+  font: inherit;
+  color: #172033;
+  outline: none;
+}
+
+.room-filter select:focus {
+  border-color: #205d96;
+  box-shadow: 0 0 0 3px rgba(32, 93, 150, 0.12);
+}
+
+/*
+ * Responsive room-card grid.
+ */
+.rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.room-card {
+  overflow: hidden;
+  border: 1px solid #e3e7ef;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 12px 35px rgba(23, 32, 51, 0.08);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.room-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 40px rgba(23, 32, 51, 0.14);
+}
+
+/*
+ * Temporary visual area until real room images are added.
+ */
+.room-image-placeholder {
+  display: flex;
+  min-height: 190px;
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(13, 50, 88, 0.95),
+      rgba(61, 121, 164, 0.82)
+    );
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.room-card-content {
+  padding: 22px;
+}
+
+.room-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.room-number {
+  margin: 0 0 7px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08rem;
+  text-transform: uppercase;
+  color: #788197;
+}
+
+.room-card h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+/*
+ * Colored status badges.
+ */
+.room-status {
+  flex-shrink: 0;
+  padding: 7px 9px;
+  border-radius: 20px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.room-status-available {
+  background: #e5f7ec;
+  color: #187541;
+}
+
+.room-status-occupied {
+  background: #fff3d7;
+  color: #946500;
+}
+
+.room-status-out_of_service {
+  background: #fbe8e8;
+  color: #a22b2b;
+}
+
+.room-description {
+  min-height: 68px;
+  margin: 18px 0;
+  line-height: 1.55;
+  color: #697287;
+}
+
+.room-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.room-details span {
+  padding: 7px 9px;
+  border-radius: 7px;
+  background: #f1f4f8;
+  font-size: 0.78rem;
+  color: #525c70;
+}
+
+.room-card-footer {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 15px;
+  padding-top: 18px;
+  border-top: 1px solid #edf0f5;
+}
+
+.room-card-footer > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.price-label {
+  font-size: 0.75rem;
+  color: #788197;
+}
+
+.room-card-footer strong {
+  font-size: 1.15rem;
+  color: #153f68;
+}
+
+.room-card-footer button,
+.view-room-link,
+.rooms-message button {
+  padding: 11px 16px;
+  border: none;
+  border-radius: 9px;
+  background: #173f68;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+}
+
+.room-card-footer button:hover,
+.view-room-link:hover,
+.rooms-message button:hover {
+  background: #0c2d4e;
+}
+
+.room-card-footer button:disabled {
+  background: #aab1bd;
+  cursor: not-allowed;
+}
+
+/*
+ * Loading, error and empty-result messages.
+ */
+.rooms-message {
+  display: flex;
+  min-height: 250px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 35px;
+  border: 1px solid #e1e6ee;
+  border-radius: 16px;
+  background: white;
+  text-align: center;
+}
+
+.rooms-message h3,
+.rooms-message p {
+  margin: 0;
+}
+
+.error-message {
+  border-color: #f0c8c8;
+  background: #fffafa;
+}
+
+.error-message h3 {
+  color: #a22b2b;
+}
+
+/*
+ * Simple CSS loading spinner.
+ */
+.loading-spinner {
+  width: 38px;
+  height: 38px;
+  border: 4px solid #dde5ef;
+  border-top-color: #173f68;
+  border-radius: 50%;
+  animation: room-spinner 0.8s linear infinite;
+}
+
+@keyframes room-spinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/*
+ * Tablet layout.
+ */
+@media (max-width: 950px) {
+  .rooms-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/*
+ * Mobile layout.
+ */
+@media (max-width: 650px) {
+  .rooms-hero {
+    padding: 55px 5%;
+  }
+
+  .rooms-section {
+    width: 92%;
+    padding-top: 35px;
+  }
+
+  .rooms-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .room-filter {
+    min-width: 100%;
+  }
+
+  .rooms-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .room-card-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+.room-card-footer button,
+.view-room-link {
+  width: 100%;
+}
+}
